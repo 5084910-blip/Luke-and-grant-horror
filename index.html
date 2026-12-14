@@ -18,37 +18,35 @@
   #vignette.hidden-bush { box-shadow: inset 0 0 130px rgba(10, 55, 20, 0.92); }
   #vignette.danger { box-shadow: inset 0 0 160px rgba(210, 0, 0, 0.9); }
 
-  /* Floating Scary Fog Overlay */
   #fog-layer {
     position: fixed; inset: 0; pointer-events: none; z-index: 3;
-    background: radial-gradient(circle at 20% 80%, rgba(120, 10, 10, 0.18), transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(90, 5, 5, 0.22), transparent 55%);
-    animation: fogDrift 9s ease-in-out infinite alternate;
+    background: radial-gradient(circle at 20% 80%, rgba(140, 10, 10, 0.22), transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(100, 5, 5, 0.25), transparent 55%);
+    animation: fogDrift 8s ease-in-out infinite alternate;
   }
   @keyframes fogDrift {
-    0% { transform: scale(1) translate(0, 0); opacity: 0.7; }
+    0% { transform: scale(1) translate(0, 0); opacity: 0.75; }
     100% { transform: scale(1.12) translate(-2%, 2%); opacity: 1; }
   }
 
-  /* Polished Button Click & Hover Animations */
   .btn {
-    background: linear-gradient(145deg, #300909, #120303);
-    border: 1px solid #801515;
+    background: linear-gradient(145deg, #330909, #120303);
+    border: 1px solid #8a1717;
     color: #fff;
-    padding: 12px 22px;
+    padding: 11px 20px;
     font-weight: 800;
     font-size: 13px;
     letter-spacing: 1px;
     text-transform: uppercase;
     border-radius: 6px;
     cursor: pointer;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255,100,100,0.15);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255,100,100,0.18);
     transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s, box-shadow 0.2s, border-color 0.2s;
     position: relative;
     overflow: hidden;
   }
   .btn:hover {
-    background: linear-gradient(145deg, #591111, #260606);
+    background: linear-gradient(145deg, #5e1111, #260606);
     border-color: #ff2a2a;
     box-shadow: 0 0 22px rgba(230, 20, 20, 0.65);
     transform: translateY(-2px);
@@ -69,26 +67,24 @@
   }
   @keyframes ripple-anim { to { transform: scale(4); opacity: 0; } }
 
-  /* Semi-transparent Screens so the Scary 3D Forest & Blood Moon Show Behind! */
   .screen {
     position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column;
     align-items: center; justify-content: center; padding: 24px;
-    background: radial-gradient(circle at center, rgba(22, 4, 4, 0.55) 0%, rgba(4, 1, 1, 0.85) 100%);
-    backdrop-filter: blur(2px);
+    background: radial-gradient(circle at center, rgba(22, 4, 4, 0.45) 0%, rgba(4, 1, 1, 0.82) 100%);
   }
   .hidden { display: none !important; }
 
   .horror-title {
-    font-size: clamp(36px, 6vw, 68px); font-weight: 900;
+    font-size: clamp(34px, 5.5vw, 64px); font-weight: 900;
     color: #e61c1c; text-shadow: 0 0 30px rgba(230, 20, 20, 0.9), 0 0 60px rgba(150, 0, 0, 0.7), 4px 4px 0 #000;
     letter-spacing: 4px; text-align: center; margin-bottom: 6px;
-    animation: titleFlicker 5s infinite;
+    animation: titleFlicker 4.5s infinite;
   }
   @keyframes titleFlicker {
-    0%, 94%, 96%, 98%, 100% { opacity: 1; }
-    95%, 97% { opacity: 0.65; }
+    0%, 93%, 95%, 98%, 100% { opacity: 1; }
+    94%, 97% { opacity: 0.6; }
   }
-  .subtitle { color: #cbb2b2; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; text-shadow: 0 2px 6px #000; }
+  .subtitle { color: #d6bcbc; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 18px; text-shadow: 0 2px 8px #000; }
 
   .lobby-grid {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
@@ -102,7 +98,7 @@
   .card h3 { color: #ff4747; font-size: 15px; border-bottom: 1px solid #4a1212; padding-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; }
   .item-row {
     display: flex; justify-content: space-between; align-items: center;
-    background: rgba(0,0,0,0.55); padding: 8px 10px; border-radius: 6px; font-size: 13px; border: 1px solid rgba(255,50,50,0.08);
+    background: rgba(0,0,0,0.55); padding: 8px 10px; border-radius: 6px; font-size: 13px; border: 1px solid rgba(255,50,50,0.1);
   }
   .top-bar {
     position: fixed; top: 14px; left: 16px; right: 16px; z-index: 20;
@@ -148,7 +144,7 @@
     font-weight: 800; font-size: 13px; letter-spacing: 1px;
   }
 
-  .story-box { max-width: 650px; text-align: center; line-height: 1.7; font-size: 17px; background: rgba(10,2,2,0.85); padding: 28px; border-radius: 12px; border: 1px solid #6b1414; }
+  .story-box { max-width: 650px; text-align: center; line-height: 1.7; font-size: 17px; background: rgba(10,2,2,0.88); padding: 28px; border-radius: 12px; border: 1px solid #6b1414; }
   .portal-flash { animation: portalAnim 1.4s ease-in-out forwards; }
   @keyframes portalAnim {
     0% { filter: hue-rotate(0deg) blur(0px); transform: scale(1); }
@@ -163,27 +159,25 @@
 <div id="vignette"></div>
 <div id="fog-layer"></div>
 
-<!-- Top Persistent Controls -->
 <div class="top-bar">
   <div style="display:flex; gap:8px; align-items:center;">
-    <button id="btn-music" class="btn" onclick="toggleMusic()">Music: ON</button>
-    <button id="btn-pause" class="btn hidden" onclick="togglePause()">Pause</button>
-    <button id="btn-top-restart" class="btn hidden" onclick="restartCurrentLevel()">Restart</button>
-    <button id="btn-fullscreen" class="btn" onclick="toggleFullscreen()">Fullscreen</button>
-    <button id="btn-top-menu" class="btn hidden" onclick="returnToMainMenu()">Main Menu</button>
+    <button id="btn-music" class="btn">Music: ON</button>
+    <button id="btn-pause" class="btn hidden">Pause</button>
+    <button id="btn-top-restart" class="btn hidden">Restart</button>
+    <button id="btn-fullscreen" class="btn">Fullscreen</button>
+    <button id="btn-top-menu" class="btn hidden">Main Menu</button>
   </div>
   <div class="coin-badge" id="coin-display">Coins: 100</div>
 </div>
 
-<!-- MAIN MENU / LOBBY SCREEN -->
 <div id="lobby-screen" class="screen">
   <div class="horror-title">WELCOME TO THE RED WOODS</div>
   <div class="subtitle">Survive the forest. Don't trust smiling faces.</div>
 
   <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-bottom:18px;">
-    <button class="btn" onclick="startStoryIntro()">Play Story (The Pizza Place)</button>
-    <button class="btn" onclick="startTutorial()">Tutorial (Luke &amp; Grant)</button>
-    <button class="btn" onclick="startSudieMode()">Sudie Before Sunrise</button>
+    <button id="btn-play-story" class="btn">Play Story (The Pizza Place)</button>
+    <button id="btn-play-tut" class="btn">Tutorial (Luke &amp; Grant)</button>
+    <button id="btn-play-sudie" class="btn">Sudie Before Sunrise</button>
   </div>
 
   <div class="lobby-grid">
@@ -204,29 +198,42 @@
       <div style="font-size:12px; color:#aaa;">Enter secret developer phrase:</div>
       <div class="admin-box">
         <input type="text" id="admin-input" placeholder="Enter code...">
-        <button class="btn" onclick="redeemAdminCode()">Unlock</button>
+        <button id="btn-admin-unlock" class="btn">Unlock</button>
       </div>
       <div id="admin-msg" style="font-size:12px; color:#ffd700; min-height:16px;"></div>
     </div>
   </div>
 </div>
 
-<!-- STORY INTRO CUTSCENE -->
 <div id="story-screen" class="screen hidden">
   <div class="story-box">
     <h2 id="story-heading" style="color:#ff4d4d; margin-bottom:14px; font-size:34px;">THE PIZZA PLACE</h2>
     <p id="story-text" style="margin-bottom:24px;"></p>
-    <button id="story-next-btn" class="btn" onclick="advanceStory()">Continue</button>
+    <button id="story-next-btn" class="btn">Continue</button>
   </div>
 </div>
 
-<!-- PAUSE MENU -->
 <div id="pause-screen" class="screen hidden" style="background: rgba(5, 1, 1, 0.9);">
   <div class="horror-title" style="font-size:52px;">PAUSED</div>
   <div style="display:flex; flex-direction:column; gap:12px; width:240px; margin-top:12px;">
-    <button class="btn" onclick="togglePause()">Resume</button>
-    <button class="btn" onclick="restartCurrentLevel()">Restart</button>
-    <button class="btn" onclick="toggleFullscreen()">Fullscreen</button>
+    <button id="btn-pause-resume" class="btn">Resume</button>
+    <button id="btn-pause-restart" class="btn">Restart</button>
+    <button id="btn-pause-fs" class="btn">Fullscreen</button>
+    <button id="btn-pause-menu" class="btn">Main Menu</button>
+  </div>
+</div>
+
+<div id="end-screen" class="screen hidden">
+  <div class="horror-title" id="end-title">YOU DIED</div>
+  <p id="end-reason" style="margin-bottom:22px; font-size:16px; color:#ccc;"></p>
+  <div style="display:flex; gap:12px;">
+    <button id="btn-end-restart" class="btn">Restart</button>
+    <button id="btn-end-menu" class="btn">Main Menu</button>
+  </div>
+</div>
+
+<div id="hud" class="hidden">
+  <div id="crosshair"></div>
 
   });
     
