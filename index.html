@@ -24,7 +24,6 @@
     #vignette.hidden-bush { box-shadow: inset 0 0 140px rgba(15, 90, 35, 0.9); }
     #vignette.danger { box-shadow: inset 0 0 160px rgba(220, 0, 0, 0.92); }
 
-    /* Polished Animated Buttons */
     .btn {
       background: linear-gradient(180deg, #4a0c0c 0%, #1f0404 100%);
       border: 1px solid #9e1b1b;
@@ -38,8 +37,6 @@
       cursor: pointer;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 130, 130, 0.2);
       transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-      position: relative;
-      overflow: hidden;
     }
     .btn:hover {
       background: linear-gradient(180deg, #6e1212 0%, #330707 100%);
@@ -60,7 +57,6 @@
       opacity: 0.45; cursor: not-allowed; transform: none;
     }
 
-    /* Top Bar Controls */
     #top-bar {
       position: fixed; top: 14px; left: 16px; right: 16px; z-index: 30;
       display: flex; justify-content: space-between; align-items: center;
@@ -79,7 +75,6 @@
       box-shadow: 0 0 15px rgba(255, 215, 0, 0.25);
     }
 
-    /* Screen Overlays */
     .screen {
       position: fixed; inset: 0; z-index: 15;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -106,7 +101,6 @@
       text-align: center;
     }
 
-    /* Lobby Layout */
     .lobby-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
@@ -149,7 +143,6 @@
       padding: 8px 10px; border-radius: 6px; font-size: 13px;
     }
 
-    /* Cutscene Card */
     .cutscene-box {
       max-width: 660px; width: 92%;
       background: rgba(12, 2, 2, 0.92);
@@ -159,9 +152,7 @@
       text-align: center;
       box-shadow: 0 0 50px rgba(180, 0, 0, 0.45);
     }
-    .cutscene-scene-art {
-      font-size: 46px; margin-bottom: 12px;
-    }
+    .cutscene-scene-art { font-size: 46px; margin-bottom: 12px; }
     .cutscene-title {
       color: #ff4747; font-size: 26px; font-weight: 900; margin-bottom: 12px; letter-spacing: 1.5px;
     }
@@ -169,10 +160,7 @@
       font-size: 16px; line-height: 1.65; color: #f0dede; margin-bottom: 22px;
     }
 
-    /* HUD */
-    #hud {
-      position: fixed; inset: 0; z-index: 10; pointer-events: none;
-    }
+    #hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
     #crosshair {
       position: absolute; top: 50%; left: 50%; width: 8px; height: 8px;
       border: 2px solid rgba(255, 255, 255, 0.8); border-radius: 50%;
@@ -214,43 +202,40 @@
   <canvas id="bg-canvas"></canvas>
   <div id="vignette"></div>
 
-  <!-- Top Controls -->
   <div id="top-bar">
     <div class="top-group">
-      <button id="btn-music" class="btn">Music: Click to Start</button>
-      <button id="btn-pause" class="btn hidden">Pause</button>
-      <button id="btn-restart-top" class="btn hidden">Restart</button>
-      <button id="btn-fullscreen" class="btn">Fullscreen</button>
-      <button id="btn-menu-top" class="btn hidden">Main Menu</button>
+      <button type="button" id="btn-music" class="btn">Music: Click to Start</button>
+      <button type="button" id="btn-pause" class="btn hidden">Pause</button>
+      <button type="button" id="btn-restart-top" class="btn hidden">Restart</button>
+      <button type="button" id="btn-fullscreen" class="btn">Fullscreen</button>
+      <button type="button" id="btn-menu-top" class="btn hidden">Main Menu</button>
     </div>
     <div class="coin-pill" id="coin-badge">Coins: 100</div>
   </div>
 
-  <!-- OPENING CUTSCENE SCREEN -->
   <div id="cutscene-screen" class="screen">
     <div class="cutscene-box">
-      <div class="cutscene-scene-art" id="cut-art">🍕🌙</div>
+      <div class="cutscene-scene-art" id="cut-art">&#127829;&#127769;</div>
       <div class="cutscene-title" id="cut-title">THE PIZZA PLACE — NIGHT</div>
       <div class="cutscene-text" id="cut-text">
         On a dark night, Jim wanted to have some pizza at a place called The Pizza Place.
         Something feels really off... everybody inside is smiling like their life depends on it.
       </div>
       <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-        <button id="btn-cut-next" class="btn">Take a Bite of Pizza...</button>
-        <button id="btn-cut-skip" class="btn">Skip to Lobby</button>
+        <button type="button" id="btn-cut-next" class="btn">Take a Bite of Pizza...</button>
+        <button type="button" id="btn-cut-skip" class="btn">Skip to Lobby</button>
       </div>
     </div>
   </div>
 
-  <!-- LOBBY / MAIN MENU SCREEN -->
   <div id="lobby-screen" class="screen hidden">
     <div class="title">WELCOME TO THE RED WOODS</div>
-    <div class="subtitle">First-Person Survival Horror • Hide in Bushes • Climb Trees</div>
+    <div class="subtitle">First-Person Survival Horror &bull; Hide in Bushes &bull; Climb Trees</div>
 
     <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-bottom:16px;">
-      <button id="btn-watch-intro" class="btn">Watch Intro Cutscene</button>
-      <button id="btn-start-tut" class="btn">Tutorial (Luke &amp; Grant)</button>
-      <button id="btn-start-sudie" class="btn gold">Side Game: Sudie Before Sunrise</button>
+      <button type="button" id="btn-watch-intro" class="btn">Watch Intro Cutscene</button>
+      <button type="button" id="btn-start-tut" class="btn">Tutorial (Luke &amp; Grant)</button>
+      <button type="button" id="btn-start-sudie" class="btn gold">Side Game: Sudie Before Sunrise</button>
     </div>
 
     <div class="lobby-grid">
@@ -270,20 +255,19 @@
         <div style="font-size:12px; color:#bbb; margin-top:4px;">Admin Code (Enter: <strong>Luke and Grant</strong>):</div>
         <div class="admin-row">
           <input type="text" id="admin-code-input" placeholder="Enter admin code..." />
-          <button id="btn-admin-redeem" class="btn gold">Redeem</button>
+          <button type="button" id="btn-admin-redeem" class="btn gold">Redeem</button>
         </div>
         <div id="admin-feedback" style="font-size:12px; color:#ffd700; min-height:16px;"></div>
       </div>
     </div>
   </div>
 
-  <!-- PAUSE OVERLAY -->
   <div id="pause-screen" class="screen hidden" style="background: rgba(4, 1, 1, 0.9);">
     <div class="title" style="font-size:48px;">GAME PAUSED</div>
     <div style="display:flex; flex-direction:column; gap:12px; width:240px; margin-top:14px;">
-      <button id="btn-resume" class="btn">Resume</button>
-      <button id="btn-pause-restart" class="btn">Restart</button>
-      <button id="btn-pause-fs" class="btn">Fullscreen</button>
+      <button type="button" id="btn-resume" class="btn">Resume</button>
+      <button type="button" id="btn-pause-restart" class="btn">Restart</button>
+      <button type="button" id="btn-pause-fs" class="btn">Fullscreen</button>
 
   });
     
